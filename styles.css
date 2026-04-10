@@ -1,0 +1,502 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--siteBack);
+    scroll-behavior: smooth;
+}
+
+
+/* COLORS */
+:root {
+    --siteBack: rgb(20, 31, 22);
+    --headerText: rgb(243, 230, 210);
+    --headerBack: rgb(64, 143, 71);
+    --mobileMenu: rgb(34, 54, 46);
+    --sectionBackground:rgb(60, 102, 86);
+    --sectionBackground2: rgb(64, 143, 71);
+    --sectionText: rgb(243, 230, 210);
+    --textBackground: rgba(34, 54, 46, .2);;
+    --link: rgb(212, 200, 159);
+    --skillsMenu: rgb(34, 54, 46);
+    --skillsMenu2: rgb(42, 68, 58);
+    --skillsButton: rgb(60, 102, 86);
+    --skillsButton2: rgb(70, 117, 99);
+}
+
+
+/* TEXT */
+#main h1, #main h2 {
+    font-family: 'Times New Roman', Times, serif;
+}
+
+h1, h2 {
+    font-family:'Segoe UI', Tahoma, Verdana, sans-serif
+}
+
+section {
+    font-family:'Segoe UI', Tahoma, Verdana, sans-serif
+}
+
+:link {
+    color:var(--link);
+    text-decoration: none;
+}
+
+:visited {
+    color:var(--link);
+}
+
+
+/* NAVIGATION */
+header{
+    background-color: var(--headerBack);
+}
+
+#main li{
+    list-style: none;
+}
+
+.nav-item a {
+    color: var(--headerText);
+    text-decoration: none;
+}
+
+.navbar {
+    height: 135px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+}
+
+@media(min-width:768px) {
+    .navbar {
+    background-image: url("frogbanner.jpg");
+    background-repeat: no-repeat;
+    background-size: auto 135px;
+    }
+
+    .navbar h1 {
+    font-size: 60px;
+    position: absolute;
+    top: 16px;
+    left: 300px;
+    }
+
+    .navbar h2 {
+    font-size: 40px;
+    position: absolute;
+    top: 65px;
+    left:  300px;
+    }
+}
+
+.navbar h1 {
+    font-size: 60px;
+    position: absolute;
+    top: 16px;
+
+}
+
+.navbar h2 {
+    font-size: 40px;
+    position: absolute;
+    top: 65px;
+}
+
+.nav-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+}
+
+.nav-title {
+    display: block;
+    color: var(--headerText);
+}
+
+.nav-item {
+    font-size: 30px;
+}
+
+.nav-link {
+    transition: 0.7s ease;
+}
+
+.nav-link:hover {
+    color: darkgreen;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background-color: var(--headerText);
+}
+
+@media(max-width:1440px) {
+    .hamburger {
+        display: block;
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(-45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(45deg);
+    }
+
+    .nav-menu {
+        position:absolute;
+        right: -100%;
+        top: 135px;
+        gap: 0;
+        flex-direction: column;
+        background-color: var(--mobileMenu);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .nav-item {
+        margin: 16px 0;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+}
+
+
+
+
+
+
+/* INTRO ANIMATION */
+
+@keyframes slideAnim {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    } to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
+
+
+
+
+/* HERO / CTA */
+
+#hero {
+    color: var(--sectionText);
+    background-color:var(--sectionBackground); 
+    background: linear-gradient(to top, var(--sectionBackground), var(--sectionBackground2) ) ; 
+    padding: 1rem;
+    border-radius: .7rem;
+    margin: 2rem;
+
+    animation: slideAnim .8s ease-in-out; 
+}
+
+.heroDisplay {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items:center;
+}
+
+.heroDisplay p {
+    font-size: 32px;
+    padding: 2rem;
+    background-color: var(--textBackground);
+    border-radius: .5rem;
+}
+
+.heroFrog {
+    max-width: 50%;
+}
+
+.heroFrog img {
+    padding: 1rem;
+    max-width: 100%;
+}
+
+@media(max-width:1440px) {
+
+    .heroDisplay {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items:center;
+}
+
+.heroFrog {
+    max-width: 60%;
+    min-width: 60%;
+}
+
+}
+
+@media(max-width:768px) {
+
+.heroFrog {
+    min-width: 100%;
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+#skills {
+    color: var(--sectionText);
+    background-color:var(--sectionBackground); 
+    background: linear-gradient(to top, var(--sectionBackground), var(--sectionBackground2) ) ; 
+    padding: 1rem;
+    font-size: 30px;
+    border-radius: .7rem;
+    margin-bottom: 2rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
+
+    animation: slideAnim .8s ease-in-out;
+    animation-delay: .2s;
+}
+
+.skillsDisplay {
+    display: grid;
+    grid-template-columns: auto auto auto ;
+    padding: 1rem;
+    border-radius: .5rem;
+    background-color: var(--skillsMenu);
+    background: linear-gradient(to top, var(--skillsMenu), var(--skillsMenu2) ) ;
+    
+}
+
+.skillsDisplay > button {
+    color: var(--link);
+    background-color: var(--skillsButton);
+    /* background: linear-gradient(to top, var(--skillsButton), var(--skillsButton2) ) ;  */
+    text-align: center;
+    font-size: 9rem;
+    padding: 1rem;
+    margin: 2%;
+    border-radius: .5rem;
+    border: none;
+    transition: 0.3s;
+}
+
+.skillsDisplay > button:hover {
+    background-color: var(--headerBack);
+}
+
+.skillsItem1 {
+    grid-column: 1;
+}
+
+.skillsItem2 {
+    grid-column: 2;
+}
+
+.skillsItem3 {
+    grid-column: 3;
+}
+
+.skillsItem4 {
+    grid-column: 1;
+}
+
+.skillsItem5 {
+    grid-column: 2;
+}
+
+.skillsItem6 {
+    grid-column: 3;
+}
+
+@media(max-width:768px) {
+
+.skillsDisplay {
+    grid-template-columns: auto auto;
+}
+
+.skillsItem1 {
+    grid-column: 1;
+}
+
+.skillsItem2 {
+    grid-column: 2;
+}
+
+.skillsItem3 {
+    grid-column: 1;
+}
+
+.skillsItem4 {
+    grid-column: 2;
+}
+
+.skillsItem5 {
+    grid-column: 1;
+}
+
+.skillsItem6 {
+    grid-column: 2;
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#resume {
+    color: var(--sectionText);
+    background-color:var(--sectionBackground);
+    background: linear-gradient(to top, var(--sectionBackground), var(--sectionBackground2) ) ; 
+    padding: 1rem;
+    font-size: 30px;
+    border-radius: .7rem;
+    margin-bottom: 2rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
+
+    animation: slideAnim .8s ease-in-out;
+    animation-delay: .4s;
+}
+
+.resumeLink {
+    display: flex;
+    justify-content: center;
+    background-color: var(--textBackground);
+    border-radius: .5rem;
+    margin-top: 1rem;
+    padding-bottom: .5rem;
+}
+
+.projects {
+    display: inline-flex;
+    justify-content: space-evenly;
+    align-items:top;
+    padding-bottom: 1rem;
+    background-color: var(--textBackground);
+    border-radius: .5rem;
+}
+
+.project1, .project2 {
+    padding: 1rem;
+}
+
+@media(max-width:768px) {
+    .projects {
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+#contact {
+    color: var(--sectionText);
+    background-color:var(--sectionBackground); 
+    background: linear-gradient(to top, var(--sectionBackground), var(--sectionBackground2) ) ; 
+    padding: 1rem;
+    font-size: 30px;
+    border-radius: .7rem;
+    margin-bottom: 2rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
+
+    animation: slideAnim .8s ease-in-out;
+    animation-delay: .6s;
+}
+
+.contactButtons {
+    display: grid;
+    grid-template-columns: auto auto;
+    padding: 1rem;
+    border-radius: .5rem;
+    background-color: var(--skillsMenu);
+    background: linear-gradient(to top, var(--skillsMenu), var(--skillsMenu2) ) ;
+}
+
+.contactLink {
+    color: var(--link);
+    background-color: var(--skillsButton);
+    display:inline-block;
+    text-align: center;
+    font-size: 30px;
+    margin: 2%;
+    border-radius: .5rem;
+    transition: 0.3s;
+}   
+
+.fill-div {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+.contactLink:hover {
+    background-color: var(--headerBack);
+}
+
+@media(max-width:768px) {
+    .contactButtons {
+        grid-template-columns: auto;
+    }
+}
+
+
+
+
+.copyright {
+    display: block;
+    text-align: center;
+    color: var(--sectionText);
+}
